@@ -1,0 +1,27 @@
+# Core API & Configuration
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+pydantic>=2.7.0
+pydantic-settings>=2.2.0
+python-dotenv>=1.0.1
+python-multipart>=0.0.9
+
+# Document Parsing
+pypdf>=4.2.0
+
+# ML / Retrieval
+numpy>=1.26.0
+sentence-transformers>=3.0.0
+faiss-cpu>=1.8.0
+rank-bm25>=0.2.2
+
+# LLM Generation (OpenAI / OpenRouter / Ollama compatible)
+openai>=1.35.0
+
+# Frontend Demo UI
+streamlit>=1.36.0
+httpx>=0.27.0
+
+# Testing & Code Quality
+pytest>=8.2.0
+ruff>=0.5.0

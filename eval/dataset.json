@@ -1,0 +1,198 @@
+{
+  "documents": [
+    {
+      "doc_id": "doc_01",
+      "language": "en",
+      "title": "Reciprocal Rank Fusion (RRF)",
+      "text": "Reciprocal Rank Fusion (RRF) merges ranked retrieval lists without requiring score calibration across incompatible scoring distributions such as BM25 and cosine similarity. For each candidate document d, RRF sums 1 / (k + rank_m(d)) across every retriever m, typically using smoothing constant k=60 to dampen the dominance of outlier top ranks."
+    },
+    {
+      "doc_id": "doc_02",
+      "language": "en",
+      "title": "Asymmetric Prefixes in Multilingual E5",
+      "text": "The intfloat/multilingual-e5-small bi-encoder relies on asymmetric task prefixes during training and inference. Indexed document chunks must begin with 'passage: ', whereas search queries must begin with 'query: '. Omitting these prefixes collapses cosine similarity separation between relevant and irrelevant passages."
+    },
+    {
+      "doc_id": "doc_03",
+      "language": "en",
+      "title": "FAISS IndexFlatIP and L2 Normalization",
+      "text": "FAISS IndexFlatIP computes exact inner product similarity in memory without quantization loss. When dense embeddings are L2-normalized to unit length before indexing and querying, inner product becomes mathematically identical to cosine similarity, enabling deterministic nearest-neighbor search."
+    },
+    {
+      "doc_id": "doc_04",
+      "language": "en",
+      "title": "Cross-Encoder Reranking Architecture",
+      "text": "Unlike bi-encoders that embed query and passage independently, cross-encoder/mmarco-mMiniLMv2-L12-H384-v1 processes the concatenated [query, passage] pair through full self-attention layers. This enables deep token-level interaction at higher computational cost, making it ideal as a second-stage reranker over top-K RRF candidates."
+    },
+    {
+      "doc_id": "doc_05",
+      "language": "en",
+      "title": "FastAPI Lifespan and Threadpool Offloading",
+      "text": "In FastAPI services running CPU-bound PyTorch or FAISS inference, blocking synchronous work directly inside async def routes stalls the asyncio event loop. Offloading CPU inference via starlette.concurrency.run_in_threadpool while loading indexes inside the ASGI lifespan context manager preserves low tail latency for /health checks."
+    },
+    {
+      "doc_id": "doc_06",
+      "language": "en",
+      "title": "Graceful LLM Fallback Mode",
+      "text": "When LLM_API_KEY is unset in deployment environments, the generation layer switches to retrieval_only mode instead of failing startup. The pipeline still executes hybrid retrieval, reranking, and per-stage latency telemetry, returning grounded source passages without calling external OpenAI-compatible endpoints."
+    },
+    {
+      "doc_id": "doc_07",
+      "language": "en",
+      "title": "Recursive Chunking with Overlap",
+      "text": "Recursive character chunking splits documents along a priority hierarchy of paragraph breaks, newlines, sentence boundaries, and spaces before falling back to character slicing. Retaining a 64-character chunk_overlap prevents semantic context loss when key definitions span chunk boundaries."
+    },
+    {
+      "doc_id": "doc_08",
+      "language": "ru",
+      "title": "Ошибки пула соединений ERR_PG_POOL_EXHAUSTED",
+      "text": "Код ошибки ERR_PG_POOL_EXHAUSTED возникает в бэкенд-сервисах при исчерпании максимального числа одновременных подключений к PostgreSQL (max_connections=100). Для устранения проблемы следует включить PgBouncer в режиме transaction pooling и сократить таймаут удержания idle-соединений до 30 секунд."
+    },
+    {
+      "doc_id": "doc_09",
+      "language": "ru",
+      "title": "Разреженный поиск BM25Okapi для кириллицы",
+      "text": "Алгоритм BM25Okapi оценивает лексическую релевантность на основе частоты термина в документе с насыщением TF и штрафом за длину текста. Для корректной поддержки русского и английского языков токенизатор приводит текст к нижнему регистру, заменяет букву ё на е и извлекает буквенно-цифровые лексемы."
+    },
+    {
+      "doc_id": "doc_10",
+      "language": "ru",
+      "title": "Строгое цитирование источников в RAG",
+      "text": "Чтобы снизить риск галлюцинаций при генерации ответа, системный промпт LLM обязывает модель опираться исключительно на переданные фрагменты контекста и сопровождать каждое утверждение ссылками вида [1] или [2]. Если подтверждающих фактов недостаточно, ассистент обязан честно сообщить об этом пользователю."
+    },
+    {
+      "doc_id": "doc_11",
+      "language": "ru",
+      "title": "Сравнение Docker-образов и healthcheck",
+      "text": "Многоэтапная сборка или установка CPU-версии PyTorch в Dockerfile на базе python:3.11-slim позволяет сократить размер контейнера более чем на два гигабайта. В docker-compose.yml сервис Streamlit запускается только после успешного прохождения HTTP healthcheck на эндпоинте /health бэкенда."
+    },
+    {
+      "doc_id": "doc_12",
+      "language": "ru",
+      "title": "Метрики оценки поиска Hit Rate и MRR",
+      "text": "Для автоматической оценки качества поиска в RAG применяются ранговые метрики Hit Rate@K и Mean Reciprocal Rank (MRR@K). Hit Rate@3 показывает долю запросов, где целевой документ попал в первую тройку выдачи, а MRR@5 учитывает обратный ранг первого релевантного результата в топ-5."
+    },
+    {
+      "doc_id": "doc_13",
+      "language": "ru",
+      "title": "Потокобезопасная переиндексация документов",
+      "text": "При повторной загрузке файла через эндпоинт POST /ingest прежние чанки с тем же идентификатором doc_id удаляются и заменяются новыми версиями. Доступ к индексам FAISS и BM25 защищён реентерабельной блокировкой RLock, что предотвращает гонки данных между параллельными запросами чтения и записи."
+    },
+    {
+      "doc_id": "doc_14",
+      "language": "ru",
+      "title": "Кэширование эмбеддингов и прогрев моделей",
+      "text": "Первый запрос к SentenceTransformer и CrossEncoder включает холодную загрузку весов с диска в оперативную память, что искажает замеры задержки. Выполнение прогревочного прогона warmup перед стартом бенчмарка гарантирует измерение стабильного времени инференса в миллисекундах."
+    }
+  ],
+  "queries": [
+    {
+      "id": "q_01",
+      "language": "en",
+      "query": "Why does Reciprocal Rank Fusion use k=60 when merging BM25 and vector search?",
+      "expected_doc_id": "doc_01"
+    },
+    {
+      "id": "q_02",
+      "language": "en",
+      "query": "What happens if you forget passage: and query: prefixes with multilingual-e5-small?",
+      "expected_doc_id": "doc_02"
+    },
+    {
+      "id": "q_03",
+      "language": "en",
+      "query": "How does FAISS IndexFlatIP compute cosine similarity accurately?",
+      "expected_doc_id": "doc_03"
+    },
+    {
+      "id": "q_04",
+      "language": "en",
+      "query": "Why is mmarco-mMiniLMv2-L12-H384-v1 used only on top candidates after first-stage retrieval?",
+      "expected_doc_id": "doc_04"
+    },
+    {
+      "id": "q_05",
+      "language": "en",
+      "query": "How do you prevent CPU inference from blocking the FastAPI asyncio event loop?",
+      "expected_doc_id": "doc_05"
+    },
+    {
+      "id": "q_06",
+      "language": "en",
+      "query": "What does the RAG service return if LLM_API_KEY is not configured?",
+      "expected_doc_id": "doc_06"
+    },
+    {
+      "id": "q_07",
+      "language": "en",
+      "query": "Why keep a 64-character overlap when splitting documents into chunks?",
+      "expected_doc_id": "doc_07"
+    },
+    {
+      "id": "q_08",
+      "language": "en",
+      "query": "How to fix ERR_PG_POOL_EXHAUSTED in PostgreSQL?",
+      "expected_doc_id": "doc_08"
+    },
+    {
+      "id": "q_09",
+      "language": "en",
+      "query": "What is the difference between Hit Rate@3 and MRR@5 retrieval metrics?",
+      "expected_doc_id": "doc_12"
+    },
+    {
+      "id": "q_10",
+      "language": "ru",
+      "query": "Как исправить ошибку ERR_PG_POOL_EXHAUSTED при подключении к PostgreSQL?",
+      "expected_doc_id": "doc_08"
+    },
+    {
+      "id": "q_11",
+      "language": "ru",
+      "query": "Как токенизатор BM25Okapi обрабатывает кириллицу и букву ё?",
+      "expected_doc_id": "doc_09"
+    },
+    {
+      "id": "q_12",
+      "language": "ru",
+      "query": "Как уменьшить галлюцинации LLM с помощью ссылок [1] и [2]?",
+      "expected_doc_id": "doc_10"
+    },
+    {
+      "id": "q_13",
+      "language": "ru",
+      "query": "Как уменьшить размер Docker-образа PyTorch и настроить порядок запуска в docker-compose?",
+      "expected_doc_id": "doc_11"
+    },
+    {
+      "id": "q_14",
+      "language": "ru",
+      "query": "В чём разница между метриками Hit Rate@3 и MRR@5 для оценки RAG?",
+      "expected_doc_id": "doc_12"
+    },
+    {
+      "id": "q_15",
+      "language": "ru",
+      "query": "Как обеспечивается потокобезопасность при повторной загрузке документа через POST /ingest?",
+      "expected_doc_id": "doc_13"
+    },
+    {
+      "id": "q_16",
+      "language": "ru",
+      "query": "Зачем прогревать модели SentenceTransformer и CrossEncoder перед замером задержки?",
+      "expected_doc_id": "doc_14"
+    },
+    {
+      "id": "q_17",
+      "language": "ru",
+      "query": "Какие префиксы нужно добавлять к текстам и запросам для модели multilingual-e5-small?",
+      "expected_doc_id": "doc_02"
+    },
+    {
+      "id": "q_18",
+      "language": "ru",
+      "query": "Как RRF объединяет результаты векторного и лексического поиска без калибровки скоров?",
+      "expected_doc_id": "doc_01"
+    }
+  ]
+}

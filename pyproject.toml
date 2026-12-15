@@ -1,0 +1,23 @@
+[project]
+name = "hybrid-rag-engine"
+version = "0.1.0"
+description = "Production-ready multilingual Hybrid RAG Engine with Dense (E5), Sparse (BM25), RRF fusion, Cross-Encoder reranking, and automated retrieval evaluation."
+readme = "README.md"
+requires-python = ">=3.11"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["src", "ui", "eval", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["B008"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["src", "eval", "ui"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-v --tb=short"
