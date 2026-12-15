@@ -4,8 +4,6 @@ A production-ready, locally deployable **multilingual (English & Russian)** Retr
 
 ![Hybrid RAG Engine UI Demo](assets/demo.png)
 
-*Place a Streamlit UI screenshot at `assets/demo.png` to display it above.*
-
 ## Architecture
 
 ```
