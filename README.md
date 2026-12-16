@@ -1,6 +1,7 @@
 # Hybrid RAG Engine
 
 A production-ready, locally deployable **multilingual (English & Russian)** Retrieval-Augmented Generation service combining dense semantic search (`intfloat/multilingual-e5-small` + FAISS), sparse lexical matching (`BM25Okapi`), **Reciprocal Rank Fusion (RRF)**, **Cross-Encoder reranking** (`cross-encoder/mmarco-mMiniLMv2-L12-H384-v1`), OpenAI-compatible answer generation with strict source citations, and an automated retrieval evaluation suite.
+> **О проекте (RU):** Локально разворачиваемый мультиязычный (EN/RU) гибридный RAG-сервис для поиска по документам (PDF, Markdown, TXT). Объединяет векторный поиск (`multilingual-e5-small` + FAISS) и лексический поиск (`BM25`), слияние результатов через Reciprocal Rank Fusion (RRF), реранкинг (`Cross-Encoder`) и генерацию ответов с цитированием источников. Включает REST API на FastAPI, интерфейс на Streamlit, Docker Compose, автотесты (CI) и бенчмарк качества поиска (`Hit Rate@3`, `MRR@5`).
 
 ![Hybrid RAG Engine UI Demo](assets/demo.png)
 
